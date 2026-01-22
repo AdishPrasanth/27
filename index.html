@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #ffe6eb, #ffccd5);
+  text-align: center;
+}
+
+h1 {
+  margin-top: 24px;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.gallery img {
+  width: 90%;
+  max-width: 300px;
+  border-radius: 16px;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp 5s linear forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: #fff;
+  color: #333;
+  padding: 25px;
+  border-radius: 20px;
+  width: 85%;
+  max-width: 320px;
+  text-align: center;
+  animation: popIn 0.4s ease;
+}
+
+.popup-content h2 {
+  margin-top: 0;
+  color: #ff4d6d;
+}
+
+.close-btn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 20px;
+  font-size: 16px;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.slideshow {
+  margin: 30px auto;
+}
+
+.slideshow img {
+  width: 90%;
+  max-width: 320px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  animation: fadeSlide 0.6s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.candles {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.candle {
+  width: 18px;
+  height: 70px;
+  background: #fff;
+  border-radius: 5px;
+  position: relative;
+}
+
+.flame {
+  width: 12px;
+  height: 12px;
+  background: orange;
+  border-radius: 50%;
+  position: absolute;
+  top: -12px;
+  left: 3px;
+  animation: flicker 0.4s infinite alternate;
+}
+
+@keyframes flicker {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.6; transform: scale(1.2); }
+}
+
+.blown-out {
+  display: none;
+}
+
+button {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff6b81, #ff8fab);
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+section {
+  margin: 40px 0;
+}
+.scroll-hint {
+  font-size: 14px;
+  color: rgba(90, 42, 42, 0.8);
+  margin-top: 8px;
+  animation: bounce 1.5s infinite, fadeOut 1s ease forwards;
+  animation-delay: 0s, 4s;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+<audio id="bgMusic" loop>
+  <source src="./music.mp3" type="audio/mpeg">
+</audio>
+
+<h1>💖 Happy Birthday 💖</h1>
+<div class="scroll-hint">
+  Scroll down ↓
+</div>
+
+<p>🕯️ Tap the candles to blow them out</p>
+
+<div class="candles" onclick="blowCandles()">
+  <div class="candle"><div class="flame"></div></div>
+  <div class="candle"><div class="flame"></div></div>
+  <div class="candle"><div class="flame"></div></div>
+  <div class="candle"><div class="flame"></div></div>
+  <div class="candle"><div class="flame"></div></div>
+</div>
+
+<button onclick="openPopup()" style="
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  margin: 15px 0;
+">
+  💌 Tap for a Surprise
+</button>
+<button onclick="toggleMusic()" id="musicBtn" style="
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #ff8fab;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 15px;
+">
+  🎵 Play Music
+</button>
+
+<div class="popup" id="lovePopup">
+  <div class="popup-content">
+    <h2>My Love ❤️</h2>
+    <p>
+      You are the most beautiful part of my life.  
+      Every smile of yours makes my day brighter.  
+      I’m so grateful to have you.  
+      Happy Birthday, my love 💖
+    </p>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+<h2>📸 Our Memories</h2>
+
+<div class="slideshow">
+  <img id="slideImage" src="./image1.jpg">
+</div>
+ <div class="scroll-hint">
+    Scroll down ↓
+  </div>
+</section>
+
+
+<div class="gallery">
+  <img src="./image1.jpg">
+  <img src="./image2.jpg">
+  <img src="./image3.jpg">
+  <img src="./image4.jpg">
+  <img src="./image5.jpg">
+  <img src="./image6.jpg">
+  <img src="./image7.jpg">
+  <img src="./image8.jpg">
+  <img src="./image9.jpg">
+  <img src="./image10.jpg">
+  <img src="./image11.jpg">
+
+</div>
+<script>
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 700);
+</script>
+<script>
+function openPopup() {
+  document.getElementById("lovePopup").style.display = "flex";
+}
+
+function closePopup() {
+  document.getElementById("lovePopup").style.display = "none";
+}
+</script>
+<script>
+let isPlaying = false;
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+
+function toggleMusic() {
+  if (!isPlaying) {
+    music.play();
+    btn.innerHTML = "⏸ Pause Music";
+    isPlaying = true;
+  } else {
+    music.pause();
+    btn.innerHTML = "🎵 Play Music";
+    isPlaying = false;
+  }
+}
+</script>
+<script>
+let slideIndex = 1;
+const totalImages = 11;
+
+setInterval(() => {
+  slideIndex++;
+  if (slideIndex > totalImages) slideIndex = 1;
+  document.getElementById("slideImage").src = "./image" + slideIndex + ".jpg";
+}, 2000);
+</script>
+<script>
+function blowCandles() {
+  document.querySelectorAll(".flame").forEach(flame => {
+    flame.classList.add("blown-out");
+  });
+}
+</script>
+<h2>🎥 Our Special Moments </h2>
+
+<video controls playsinline style="
+  width: 90%;
+  max-width: 320px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  margin: 20px auto;
+  display: block;
+">
+  <source src="./video1.mp4" type="video/mp4">
+  Your browser does not support the video.
+</video>
+
+<p style="
+  margin: 24px 0 40px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #7a1f2b;
+">
+  ❤️ Thank you for  holding my hand and not letting go.
+</p>
+<script>
+const bgMusic = document.getElementById("bgMusic");
+const video = document.querySelector("video");
+
+// Pause music when video starts
+video.addEventListener("play", () => {
+  if (!bgMusic.paused) {
+    bgMusic.pause();
+  }
+});
+
+// Resume music when video ends
+video.addEventListener("ended", () => {
+  bgMusic.play().catch(() => {});
+});
+
+// Resume music if video is paused manually
+video.addEventListener("pause", () => {
+  bgMusic.play().catch(() => {});
+});
+</script>
+
+</body>
+</html>
